@@ -1,0 +1,83 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>One Line Home • Silicon Signal</title>
+<style>*{margin:0}body{background:#150f2b;display:grid;place-items:center;height:100dvh}canvas{width:min(100vw,56.25dvh);touch-action:none;cursor:crosshair}</style><canvas id=c width=1080 height=1920></canvas><script>
+const g=c.getContext('2d'),film=location.hash=='#film',ink='#291529',white='#fff6da',gold='#ffce42',mint='#62ffdf',orange='#ff952c',{cos,sin,PI,tan,atan2}=Math
+let seed=43,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+function rect(x,y,w,h,col,r=0){g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function dot(x,y,r,col,h=r,s=0){g.beginPath();g.ellipse(x,y,r,h,0,0,7);paint(col,s)}
+function paint(col,s){if(col){g.fillStyle=col;g.fill()}if(s){g.strokeStyle=ink;g.lineWidth=s;g.stroke()}}
+function poly(a,col,s){g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();paint(col,s)}
+function line(x,y,X,Y,col,w){g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.lineWidth=w;g.strokeStyle=col;g.stroke()}
+function label(v,x,y,n,col=white,w=5){g.font='1000 '+n+'px "Arial Black",Arial,sans-serif';g.textAlign='center';g.lineWidth=w;g.strokeStyle=ink;if(w)g.strokeText(v,x,y);g.fillStyle=col;g.fillText(v,x,y)}
+function glow(x,y,r,col){let q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,col.slice(0,7)+'00');dot(x,y,r,q)}
+let bg=document.createElement('canvas');bg.width=1080;bg.height=1920
+g.scale(2,2);g.lineJoin=g.lineCap='round'
+let grad=g.createLinearGradient(0,0,0,960)
+;['#221659','#8054bb','#fb7190','#ffb66d','#672566','#1c1940'].forEach((a,i)=>grad.addColorStop(i/5,a));rect(0,0,540,960,grad)
+for(let i=0;i<180;i++)dot(rand()*540,rand()*335,rand()*1.6,'#fff9d4aa')
+glow(351,356,250,'#ffb63c99');dot(351,356,102,'#fff3b2')
+for(let i=0;i<65;i++){let x=rand()*570,y=180+rand()*300;rect(x,y,rand()*122,rand()*5,'#ffd9aa66',4)}
+for(let i=0;i<3;i++){let h=220+i*77;for(let x=-5;x<540;){let w=22+rand()*46,y=h+180+rand()*185,col=['#b65f88','#784782','#412d68'][i];rect(x,y,w,900,col);rect(x+6,y-11,w*.52,12,col);line(x+9,y,x+9,y-rand()*42,col,2);for(let j=0;j<w-6;j+=9)for(let k=y+6;k<900;k+=14)if(rand()<.49)rect(x+j+4,k,5,7,rand()<.6?'#ffbd83aa':'#ffa1a648');x+=w+2}}
+for(let i=0;i<2;i++){let x=i?455:-18;rect(x,626,105,400,'#251d46');for(let j=0;j<9;j++){rect(x,634+38*j,105,7,'#51356a');for(let m=0;m<3;m++)rect(x+10+30*m,645+38*j,18,21,rand()<.4?'#ffb959':'#43356c')}}
+for(let j=0;j<3;j++){g.beginPath();g.moveTo(0,675+j*14);g.quadraticCurveTo(250,820+j*23,540,630+j*13);g.lineWidth=3;g.strokeStyle='#2d1943';g.stroke()}
+rect(0,835,540,134,'#18152f');for(let i=0;i<30;i++)rect(i*20,848,7,64,'#433459')
+bg.getContext('2d').drawImage(c,0,0)
+function cat(x,y,k,a,mood,t){
+g.save();g.translate(x,y);g.rotate(a);g.scale(k,k)
+let nap=mood==2
+g.beginPath();g.moveTo(-12,14);g.bezierCurveTo(-42,46,-74,-7+12*sin(t*5),-46,-7+10*sin(t*5));g.lineWidth=17;g.strokeStyle=ink;g.stroke();g.lineWidth=10;g.strokeStyle=orange;g.stroke()
+dot(0,10,26,orange,22,4);dot(1,15,16,white,14)
+for(let i of [-1,1]){dot(i*17,26,10,white,7,3);dot(i*27,nap?14:4+sin(t*15)*5*i,9,white,9,3)}
+poly([-15,5,-57,12+5*sin(t*10),-49,2,-62,-3,-19,-6],'#ff3549',3);rect(-25,-3,50,13,'#e83241',5);dot(1,9,5,gold,5,2)
+g.translate(0,nap?-4:-12)
+for(let i of [-1,1]){poly([i*34,-7,i*31,-40,i*8,-23],orange,4);poly([i*29,-14,i*28,-33,i*16,-21],'#fa7471')}
+dot(0,-7,35,orange,25,3);dot(0,1,29,white,16)
+for(let i of [-1,0,1])poly([i*9-4,-29,i*9+4,-29,i*9,-18],'#d85a23')
+for(let i of [-1,1]){let X=16*i;if(nap||mood==1){line(X-5,-7,X,-4,ink,3);line(X,-4,X+5,-7,ink,3)}else{dot(X,-6,8,ink,10);dot(X-2,-10,3,'white');dot(X+3,-3,1.7,white)}dot(i*25,3,5,'#ff9b90',2.8)}
+dot(0,-1,3,ink,2);if(!nap){dot(0,7,4,ink,5);dot(0,9,2.7,'#ff8092',2)}else label('ᴗ',0,9,14,ink,0)
+g.restore()}
+let x,y,vx,vy,angle,slope,base,phase,age,time,wall,bounces,level=0,home=365,down=null,rope=null,clock=0,flash=0,puff=[],tries=0,audio
+function beep(n){if(!audio)return;let o=audio.createOscillator(),v=audio.createGain();o.connect(v).connect(audio.destination);o.frequency.value=n;o.frequency.exponentialRampToValueAtTime(n*1.6,audio.currentTime+.16);v.gain.value=.13;v.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.34);o.start();o.stop(audio.currentTime+.36)}
+function reset(){x=130;y=219;vx=vy=angle=age=bounces=0;phase='ready';wall=false;rope=null;puff=[];home=[365,291,422][level]}
+reset()
+function fire(l){rope=l;phase='drop';age=0;tries++}
+function burst(color){for(let j=0;j<25;j++)puff.push([x,y,rand()*450-225,rand()*-420,color])}
+function step(d){
+age+=d;flash=Math.max(0,flash-d);for(let p of puff){p[0]+=p[2]*d;p[1]+=p[3]*d;p[3]+=780*d}
+if(phase!='drop')return
+let Y=y;vy+=980*d;y+=vy*d;x+=vx*d;angle+=vx*d*.004
+let [a,b,A,B]=rope,theta=atan2(B-b,A-a),L=b+(x-a)*tan(theta)-30
+if(x>=a&&x<=A&&Y<=L&&y>=L&&vy>0){y=L;vx=830*sin(theta*2);vy=-830*cos(theta*2);bounces++;flash=.18;burst(mint);beep(430)}
+if(x>=490&&x-vx*d<490&&y>=395){x=490;vx*=-.8;wall=true;burst(gold);beep(670)}
+if(Y<=490&&y>=490&&Math.abs(x-home)<54&&vy>0){phase='win';age=0;y=490;angle=0;burst(gold);beep(900)}
+if(y>880||x>590||x< -50||bounces>=3){phase='miss';age=0;beep(120)}
+}
+function scene(t,zoom=1,cx=270,cy=480){
+g.save();g.translate(270,480);g.scale(zoom,zoom);g.translate(-cx,-cy);g.drawImage(bg,0,0,540,960)
+for(let i=0;i<5;i++){let j=(t*124+i*106)%1100-510;rect(j,792,103,42,'#ff7756',8);rect(j,800,103,20,'#4b2c61');for(let k=0;k<5;k++)rect(j+7+k*19,803,13,12,'#ffde93',2)}
+rect(515,359,100,480,ink);rect(510,359,9,361,'#fa548e',4);for(let h=369;h<685;h+=32)line(514,h,514,h+14,'#fff4bb',4)
+let X=home
+rect(X-54,520,108,470,'#31234b');rect(X-49,528,98,460,'#59406c');for(let i=0;i<6;i++){rect(X-49,545+i*65,98,6,'#332445');for(let j=0;j<3;j++){rect(X-41+j*30,557+i*65,22,36,ink,2);rect(X-38+j*30,560+i*65,16,27,(i+j)%3?'#ffa659':'#774677');line(X-40+j*30,572+i*65,X-21+j*30,572+i*65,ink,3)}}
+rect(X-68,517,136,14,ink,5);rect(X-65,518,130,6,'#ff9392',3)
+dot(X,511,55,'#ed4264',13,4);dot(X,507,50,'#ffadb0',8)
+if(phase!='win'){label('HOME',X,454+4*sin(t*4),20,gold);label('▼',X,478+4*sin(t*4),17)}
+for(let i=0;i<50;i++){let u=(i*83+t*21)%570,v=(i*53+t*31)%890;dot(u,v,1.7,'#fff6c5',.8)}
+if(rope){let [a,b,A,B]=rope;g.save();g.shadowBlur=25;g.shadowColor=mint;line(a,b,A,B,ink,14);line(a,b,A,B,mint,9+flash*20);line(a,b,A,B,'#fff',3);for(let [u,v] of [[a,b],[A,B]])dot(u,v,7,mint,7,3);g.restore()}
+for(let p of puff)if(p[1]<820)dot(p[0],p[1],3,p[4])
+if(phase=='drop'&&vy>120)for(let i of [-1,1])line(x+39*i,y-45,x+39*i,y-88,'#ffffffa0',3)
+cat(x,y+(phase=='ready'?sin(t*4)*4:0),phase=='win'?.94:1,angle,phase=='win'?2:flash?1:0,t)
+if(phase=='win')label('z Z',x+34,y-52+sin(t*4)*4,19)
+g.restore()
+if(!film){label('ONE LINE HOME',270,76,35);label('ROOFTOP 0'+(level+1)+'    /    TRY '+(tries+1),270,111,15,mint,3)
+if(phase=='ready'&&!rope){line(47,606,232,606,'#ffffff77',5);label('Drag a line under the cat',270,713,25);label('Release to drop  •  Tilt to aim',270,740,17,mint)}
+if(phase=='win'||phase=='miss'){rect(45,646,450,138,'#1c1439ef',22);label(phase=='win'?'Safe at home!':bounces>=3?'Tilt your line!':'So close!',270,702,34,gold);label(phase=='win'?'Tap for next rooftop':'Tap to retry',270,751,21)}
+label('↻  Reset',270,901,20)}
+}
+function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*540/r.width,(e.clientY-r.top)*960/r.height]}
+c.onpointerdown=e=>{if(film)return;if(!audio&&window.AudioContext)audio=new AudioContext();if(phase=='win'){level=(level+1)%3;tries=0;reset();return}if(phase=='miss'||point(e)[1]>841){reset();return}if(phase!='ready')return;c.setPointerCapture(e.pointerId);down=point(e)}
+c.onpointermove=e=>{if(down){let [a,b]=down,[A,B]=point(e);rope=a<A?[a,b,A,B]:[A,B,a,b]}}
+c.onpointerup=e=>{if(!down)return;c.onpointermove(e);down=null;if(rope[2]-rope[0]>30)fire(rope);else rope=null}
+c.onpointercancel=()=>{down=null;if(phase=='ready')rope=null}
+let prev=0
+function loop(now){let d=Math.min(.06,(now-prev)/1000);prev=now;for(let i=0;i<10;i++)step(d/10);scene(now/1000);requestAnimationFrame(loop)}
+if(!film)requestAnimationFrame(loop)
+</script></html>
